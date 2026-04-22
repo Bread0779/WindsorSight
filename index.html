@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Windsor Sight v4.5</title>
+    <title>Windsor Sight v4.6</title>
     <style>
         body { font-family: monospace; background: #0d0d0d; color: white; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 95vh; margin: 0; }
         .container { background: #1a1a1a; border: 2px solid #ff00ff; padding: 25px; border-radius: 15px; width: 100%; max-width: 450px; box-shadow: 0 0 25px rgba(255,0,255,0.15); }
@@ -12,7 +12,7 @@
         .manual { background: #222; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 10px; line-height: 1.6; }
         .m-item { display: flex; align-items: center; margin-bottom: 4px; }
         .icon { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
-        .strategy { margin-top: 10px; padding-top: 10px; border-top: 1px solid #333; color: #aaa; font-style: italic; }
+        .strategy { margin-top: 10px; padding-top: 10px; border-top: 1px solid #333; color: #aaa; }
         .exit-strat { margin-top: 8px; color: #ff3131; border-top: 1px dashed #444; padding-top: 8px; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 5px; }
         label { font-size: 9px; color: #888; margin-bottom: 4px; display: block; text-transform: uppercase; }
@@ -23,23 +23,26 @@
         .res { margin-top: 20px; padding: 15px; border: 1px dashed #ff00ff; text-align: center; border-radius: 10px; background: rgba(255,0,255,0.02); min-height: 80px; }
         #v { font-size: 32px; font-weight: bold; color: #ff00ff; margin: 5px 0; letter-spacing: 4px; text-shadow: 0 0 5px rgba(255,0,255,0.5); }
         #c { font-size: 13px; color: #fff; margin-top: 5px; }
-        .footer { margin-top: 20px; text-align: center; font-size: 8px; color: #555; letter-spacing: 1px; }
-        .wsi-tag { margin-top: 5px; font-size: 7px; color: #555; text-transform: uppercase; }
+        .footer { margin-top: 20px; text-align: center; font-size: 8px; color: #555; letter-spacing: 1px; line-height: 1.5; }
+        .wsi-tag { margin-top: 5px; font-size: 7px; color: #444; text-transform: uppercase; }
     </style>
 </head>
 <body>
 <div class="container">
     <h2>WINDSOR SIGHT</h2>
-    <div class="sub">v4.5 FULL STRATEGY TERMINAL</div>
+    <div class="sub">v4.6 PRIVATE STRATEGY TERMINAL</div>
     
     <div class="manual">
         <div class="m-item"><div class="icon" style="background:#39ff14"></div> FIRE : 獵殺 (-10%以下)</div>
+        <div class="m-item"><div class="icon" style="background:#fff01f"></div> AIMING : 準備進場</div>
+        <div class="m-item"><div class="icon" style="background:#ff00ff"></div> HOLD : 冷靜觀望</div>
+        <div class="m-item"><div class="icon" style="background:#00f3ff"></div> WATCHING : 趨勢向上</div>
         <div class="m-item"><div class="icon" style="background:#ff3131"></div> EXIT : 獲利 (+12%以上)</div>
         <div class="strategy">◈ 進場: FIRE亮起(30%) + 20斜率轉正(70%)</div>
         <div class="exit-strat">◈ 止盈: 1.EXIT亮起(50%) 2.20斜變負(25%) 3.破20MA(全清)</div>
     </div>
 
-    <label>CURRENT PRICE (目前股價)</label>
+    <label>CURRENT PRICE</label>
     <input type="number" id="p" step="any" placeholder="PRICE" style="margin-bottom:15px">
 
     <div class="grid">
@@ -63,7 +66,7 @@
     </div>
 
     <div class="footer">
-        © 2026 WINDSOR ANALYTICS
+        © 2026 WINDSOR SHIELD ANALYTICS<br>PRIVATE STRATEGY EDITION
         <div class="wsi-tag">Protected by Windsor Shield Index (WSI) Security Protocol</div>
     </div>
 </div>
@@ -82,20 +85,14 @@
         const c = document.getElementById("c");
 
         if(!isNaN(p) && !isNaN(m2) && !isNaN(m6) && !isNaN(m1)){
-            // 計算各別乖離
             const d2 = ((p - m2) / m2) * 100;
             const d6 = ((p - m6) / m6) * 100;
             const d1 = ((p - m1) / m1) * 100;
-
-            // 斜率加權修正 (20MA權重最高)
             const slopeAdj = (s2 * 0.5) + (s6 * 0.3) + (s1 * 0.2);
-            
-            // 綜合分數：點位加權(0.2, 0.3, 0.5) + 斜率修正
             const comp = (d2 * 0.2) + (d6 * 0.3) + (d1 * 0.5) + (slopeAdj * 0.5);
             
             c.innerText = "KINETIC SCORE: " + comp.toFixed(2) + "%";
 
-            // 判斷狀態顏色
             if(comp <= -10){
                 v.innerText = "FIRE"; v.style.color = "#39ff14";
             } else if(comp <= -4){
@@ -108,7 +105,7 @@
                 v.innerText = "HOLD"; v.style.color = "#ff00ff";
             }
         } else {
-            alert("請填寫所有必要數值 (Price, MA Values)");
+            alert("數據未填寫完整");
         }
     }
 </script>
